@@ -1,0 +1,119 @@
+:root {
+  --primary: #0f62fe;
+  --primary-dark: #0043ce;
+  --success-bg: #defbe6;
+  --success-text: #198038;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --text: #161616;
+  --muted: #525252;
+  --border: #e0e0e0;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* Navbar */
+.navbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 10; }
+.nav-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.4rem; font-weight: 800; color: var(--text); text-decoration: none; }
+.logo span { color: var(--primary); }
+nav { display: flex; gap: 16px; align-items: center; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+
+/* Hero & Buscador Desktop */
+.hero { background: linear-gradient(135deg, #0f62fe 0%, #002d9c 100%); color: white; padding: 48px 0; }
+.hero h1 { font-size: 2rem; margin-bottom: 8px; }
+.hero p { opacity: 0.9; margin-bottom: 24px; }
+
+.search-bar {
+  background: var(--surface);
+  padding: 16px;
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.input-group { display: flex; flex-direction: column; text-align: left; }
+.input-group label { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.input-group select, .form-field input {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  min-height: 44px; /* Accesibilidad táctil */
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+/* Tarjetas de Médicos */
+.results-section { padding: 32px 16px; }
+.results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.doctors-grid { display: flex; flex-direction: column; gap: 16px; }
+
+.doctor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.badge-eps {
+  display: inline-block;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 6px;
+}
+
+.slots-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.slot-btn {
+  background: #edf5ff;
+  color: var(--primary);
+  border: 1px solid #a6c8ff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+.slot-btn:hover { background: var(--primary); color: white; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; justify-content: center; align-items: center; padding: 16px; z-index: 50; }
+.modal.hidden { display: none; }
+.modal-content { background: white; padding: 24px; border-radius: var(--radius); width: 100%; max-width: 440px; position: relative; }
+.close-btn { position: absolute; right: 16px; top: 12px; font-size: 1.5rem; background: none; border: none; cursor: pointer; }
+.form-field { display: flex; flex-direction: column; margin-bottom: 14px; }
+.form-field label { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+
+/* Responsive Móvil (Coherente con Arquitectura Móvil Fase 1) */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.5rem; }
+  .search-bar { grid-template-columns: 1fr; }
+  .doctor-card { grid-template-columns: 1fr; }
+  .btn-primary { width: 100%; }
+}
